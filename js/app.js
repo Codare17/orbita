@@ -200,10 +200,32 @@
   }, 30000);
 
   /* ---------- вход ---------- */
+  const WINTER_CARD_KEY = 'orbita.winter-card';
+  const moscowDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow' });
+  let dismissedWinterSeason;
+
+  function winterSeason(date = new Date()) {
+    const [year, month, day] = moscowDate.format(date).split('-').map(Number);
+    if (month === 12 && day >= 14) return year + 1;
+    if (month === 1 && day <= 11) return year;
+    return null;
+  }
+
+  function winterCard(season) {
+    if (!season || dismissedWinterSeason === season) return '';
+    try {
+      if (localStorage.getItem(WINTER_CARD_KEY) === String(season)) return '';
+    } catch (e) { /* Открытка доступна и без локального хранилища. */ }
+    const holiday = window.ORBITA_HOLIDAYS.find(day => day.date === '01-01');
+    return '<aside class="winter-card" aria-label="Новогоднее поздравление">' +
+      '<div><h2>С Новым годом!</h2><p>' + esc(holiday.text.replace(/^С Новым годом!\s*/, '')) + '</p></div>' +
+      '<button class="btn small" type="button" data-dismiss-winter>Закрыть открытку</button></aside>';
+  }
+
   function renderLogin() {
     const groups = Array.from(new Set(O.courses.flatMap(c => c.groups)));
     app.innerHTML =
-      '<main class="login"><div class="login-card">' +
+      '<main class="login' + (winterSeason() ? ' winter-login' : '') + '"><div class="login-card">' +
         '<div class="brand">' + LOGO + '<span>Орбита</span></div>' +
         '<h1>Вход для студентов</h1>' +
         '<p class="muted">Выберите группу и введите личный код. Код выдаёт преподаватель: имя и фамилия на платформе не нужны.</p>' +
@@ -245,9 +267,9 @@
   }
 
   /* ---------- верхняя панель ---------- */
-  function topbar() {
+  function topbar(winter = false) {
     const p = S.profile(), u = S.user(), streak = S.streak();
-    return '<header class="topbar"><div class="topbar-in">' +
+    return '<header class="topbar' + (winter ? ' winter-topbar' : '') + '"><div class="topbar-in">' +
       '<button class="brand" data-act="home" aria-label="На главную">' + LOGO + '<span>Орбита</span></button>' +
       '<div class="tb-stats">' +
         '<span class="chip streak' + (streak ? ' on' : '') + '" title="Дней подряд">' + ico('flame') + streak + '</span>' +
@@ -399,6 +421,7 @@
   /* ---------- главная ---------- */
   function renderHome() {
     const p = S.profile(), u = S.user();
+    const season = winterSeason();
     const achCount = Object.keys(p.ach).length;
     const courses = O.courses.filter(c => c.groups.includes(u.group));
     const cards = courses.map(c => {
@@ -417,12 +440,13 @@
         '</div></article>';
     }).join('');
 
-    app.innerHTML = topbar() +
+    app.innerHTML = topbar(Boolean(season)) +
       '<main class="wrap">' +
         '<section class="hello me-row">' +
           '<button class="av-btn big" data-act="profile" title="Мой профиль" aria-label="Мой профиль">' + AV.svg(avatarOf(p, u.code), 56) + '</button>' +
           '<div><span class="eyebrow">' + esc(u.group) + ' · код ' + esc(u.code) + '</span>' +
           '<h1>Привет' + (S.display().consent && S.display().name ? ', ' + esc(S.display().name.split(' ')[0]) : '') + '! Продолжим?</h1></div></section>' +
+        winterCard(season) +
         '<section class="stats" aria-label="Мой прогресс">' +
           '<div class="stat s-xp"><b>' + ico('bolt') + p.xp + '</b><span>очков опыта</span></div>' +
           '<div class="stat s-streak"><b>' + ico('flame') + S.streak() + '</b><span>дней подряд</span></div>' +
@@ -437,6 +461,12 @@
         '</div></section>' +
       '</main>';
     bindCommon();
+    app.querySelector('[data-dismiss-winter]')?.addEventListener('click', e => {
+      dismissedWinterSeason = season;
+      try { localStorage.setItem(WINTER_CARD_KEY, String(season)); } catch (error) { /* Запоминаем до перезагрузки. */ }
+      e.currentTarget.closest('.winter-card').remove();
+      app.querySelector('.hello .av-btn').focus();
+    });
     app.querySelector('[data-act="daily"]').addEventListener('click', openDaily);
     if (S.daily().seen !== dailyCard().key) openDaily();
     const token = state;
