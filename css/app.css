@@ -134,6 +134,38 @@ kbd { font: 12px var(--f-mono); padding: 1px 5px; border-radius: 5px; border: 1p
 .field { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 17px; }
 .field:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px var(--sky-soft); }
 .login-form .btn { margin-top: 14px; }
+
+.winter-login {
+  background:
+    radial-gradient(circle at 16% 17%, #d7efff 1px, transparent 2px),
+    radial-gradient(circle at 82% 24%, #aadcff 1px, transparent 2px),
+    radial-gradient(circle at 88% 73%, #d7efff 1px, transparent 2px),
+    radial-gradient(circle at 10% 72%, #aadcff 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 12%, #27466a 0%, transparent 58%);
+}
+.winter-login .logo, .winter-topbar .logo {
+  filter: drop-shadow(0 0 8px #a5dbffc0);
+}
+.winter-topbar {
+  border-bottom-color: #53769b;
+  background: linear-gradient(105deg, #253b5a, #181f38 68%);
+}
+.winter-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid #53769b;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 92% 18%, #d7efff 1px, transparent 2px),
+    radial-gradient(circle at 86% 30%, #aadcff 1px, transparent 2px),
+    linear-gradient(110deg, #253e60, #1a2845 75%);
+}
+.winter-card h2 { font-size: clamp(17px, 4vw, 22px); color: #e6f4ff; }
+.winter-card p { margin: 4px 0 0; color: #c9e2f5; }
 .form-err { color: var(--bad); font-size: 14px; min-height: 1.2em; }
 .note { font-size: 14px; color: var(--fg-3); }
 
