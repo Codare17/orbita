@@ -222,10 +222,23 @@
       '<button class="btn small" type="button" data-dismiss-winter>Закрыть открытку</button></aside>';
   }
 
+  const winterSnow = '<span class="winter-snow" aria-hidden="true">' +
+    ['❄', '❅', '❆', '❄', '❅', '❄'].map(flake => '<span>' + flake + '</span>').join('') + '</span>';
+  const winterGarland = '<div class="winter-garland" aria-hidden="true">' +
+    '<span></span>'.repeat(22) + '</div>';
+
+  function personalAvatar(id, size) {
+    const avatar = AV.svg(id, size);
+    return winterSeason() ? '<span class="winter-avatar">' + avatar +
+      '<span class="winter-hat" aria-hidden="true"></span></span>' : avatar;
+  }
+
   function renderLogin() {
+    const winter = Boolean(winterSeason());
     const groups = Array.from(new Set(O.courses.flatMap(c => c.groups)));
     app.innerHTML =
-      '<main class="login' + (winterSeason() ? ' winter-login' : '') + '"><div class="login-card">' +
+      '<main class="login' + (winter ? ' winter-login' : '') + '">' +
+        (winter ? winterSnow : '') + '<div class="login-card">' +
         '<div class="brand">' + LOGO + '<span>Орбита</span></div>' +
         '<h1>Вход для студентов</h1>' +
         '<p class="muted">Выберите группу и введите личный код. Код выдаёт преподаватель: имя и фамилия на платформе не нужны.</p>' +
@@ -267,14 +280,15 @@
   }
 
   /* ---------- верхняя панель ---------- */
-  function topbar(winter = false) {
+  function topbar() {
+    const winter = Boolean(winterSeason());
     const p = S.profile(), u = S.user(), streak = S.streak();
-    return '<header class="topbar' + (winter ? ' winter-topbar' : '') + '"><div class="topbar-in">' +
+    return '<header class="topbar' + (winter ? ' winter-topbar' : '') + '">' + (winter ? winterGarland + winterSnow : '') + '<div class="topbar-in">' +
       '<button class="brand" data-act="home" aria-label="На главную">' + LOGO + '<span>Орбита</span></button>' +
       '<div class="tb-stats">' +
         '<span class="chip streak' + (streak ? ' on' : '') + '" title="Дней подряд">' + ico('flame') + streak + '</span>' +
         '<span class="chip xp" title="Очки опыта">' + ico('bolt') + p.xp + ' XP</span>' + syncChip() +
-        '<button class="av-btn" data-act="profile" title="Мой профиль" aria-label="Мой профиль">' + AV.svg(avatarOf(p, u.code), 34) + '</button>' +
+        '<button class="av-btn" data-act="profile" title="Мой профиль" aria-label="Мой профиль">' + personalAvatar(avatarOf(p, u.code), 34) + '</button>' +
         '<button class="chip user" data-act="logout" title="Выйти">' + '<span class="who">' + esc(u.group) + ' · ' + esc(u.code) + '</span>' + ico('logout') + '</button>' +
       '</div></div></header>';
   }
@@ -326,7 +340,7 @@
     app.innerHTML = topbar() +
       '<main class="wrap">' +
         '<div class="course-head"><button class="back" data-act="home">' + ico('back') + 'На главную</button><h1>Мой профиль</h1></div>' +
-        '<section class="pf-head">' + AV.svg(current, 88) +
+        '<section class="pf-head">' + personalAvatar(current, 88) +
           '<div><b class="pf-name">' + esc(d.consent && d.name ? d.name : 'Студент №' + codeNum(u.code)) + '</b>' +
           '<span class="muted">' + esc(u.group) + ' · ' + p.xp + ' XP</span></div></section>' +
         '<section class="pf-card"><div class="section-h"><h2>Имя в рейтинге группы</h2></div>' +
@@ -440,10 +454,10 @@
         '</div></article>';
     }).join('');
 
-    app.innerHTML = topbar(Boolean(season)) +
+    app.innerHTML = topbar() +
       '<main class="wrap">' +
         '<section class="hello me-row">' +
-          '<button class="av-btn big" data-act="profile" title="Мой профиль" aria-label="Мой профиль">' + AV.svg(avatarOf(p, u.code), 56) + '</button>' +
+          '<button class="av-btn big" data-act="profile" title="Мой профиль" aria-label="Мой профиль">' + personalAvatar(avatarOf(p, u.code), 56) + '</button>' +
           '<div><span class="eyebrow">' + esc(u.group) + ' · код ' + esc(u.code) + '</span>' +
           '<h1>Привет' + (S.display().consent && S.display().name ? ', ' + esc(S.display().name.split(' ')[0]) : '') + '! Продолжим?</h1></div></section>' +
         winterCard(season) +
