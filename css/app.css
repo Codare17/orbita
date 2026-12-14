@@ -150,6 +150,76 @@ kbd { font: 12px var(--f-mono); padding: 1px 5px; border-radius: 5px; border: 1p
   border-bottom-color: #53769b;
   background: linear-gradient(105deg, #253b5a, #181f38 68%);
 }
+
+.winter-login { position: relative; }
+.winter-login .login-card, .winter-topbar .topbar-in { position: relative; }
+.winter-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #d7efff;
+}
+.winter-snow > span { position: absolute; line-height: 1; opacity: .7; }
+.winter-snow > span:nth-child(1) { left: 5%; top: 17%; font-size: 15px; }
+.winter-snow > span:nth-child(2) { left: 19%; top: 68%; font-size: 12px; }
+.winter-snow > span:nth-child(3) { left: 32%; top: 11%; font-size: 19px; }
+.winter-snow > span:nth-child(4) { right: 32%; bottom: 10%; font-size: 14px; }
+.winter-snow > span:nth-child(5) { right: 18%; bottom: 25%; font-size: 20px; }
+.winter-snow > span:nth-child(6) { right: 5%; top: 31%; font-size: 16px; }
+.winter-topbar .winter-snow { top: 15px; opacity: .6; }
+.winter-garland {
+  position: relative;
+  height: 15px;
+  padding-inline: var(--gutter-l) var(--gutter-r);
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-garland::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 14px;
+  border-bottom: 1px solid #6b8190;
+  border-radius: 0 0 50% 50%;
+}
+.winter-garland > span {
+  position: relative;
+  margin-top: 5px;
+  width: 5px;
+  height: 7px;
+  border-radius: 45% 45% 60% 60%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  color: #ffd17a;
+}
+.winter-garland > span:nth-child(4n + 2) { color: #ff8291; }
+.winter-garland > span:nth-child(4n + 3) { color: #8be4c1; }
+.winter-garland > span:nth-child(4n) { color: #8cceff; }
+.winter-avatar { position: relative; display: inline-flex; }
+.winter-hat {
+  position: absolute;
+  width: 52%;
+  height: 30%;
+  right: -3%;
+  top: -10%;
+  background: #e44359;
+  border-radius: 65% 80% 10% 12%;
+  transform: rotate(20deg);
+  box-shadow: inset 0 -3px #fff5ea;
+  pointer-events: none;
+}
+.winter-hat::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 29%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff5ea;
+}
 .winter-card {
   display: flex;
   flex-wrap: wrap;
