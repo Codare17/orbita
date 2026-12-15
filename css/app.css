@@ -152,6 +152,27 @@ kbd { font: 12px var(--f-mono); padding: 1px 5px; border-radius: 5px; border: 1p
 }
 
 .winter-login { position: relative; }
+
+.winter-login::before, .winter-login::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: clamp(100px, 28vw, 360px);
+  height: clamp(135px, 35vw, 380px);
+  pointer-events: none;
+  background: linear-gradient(180deg, #568a8e70, #28515f75);
+  clip-path: polygon(
+    0 100%, 0 86%, 13% 64%, 7% 64%, 21% 40%, 16% 40%, 33% 6%,
+    50% 40%, 45% 40%, 59% 64%, 53% 64%, 66% 86%, 66% 100%,
+    72% 100%, 72% 88%, 65% 88%, 75% 69%, 70% 69%, 82% 43%,
+    95% 69%, 90% 69%, 100% 88%, 93% 88%, 93% 100%
+  );
+}
+.winter-login::before { left: 0; }
+.winter-login::after { right: 0; transform: scaleX(-1); }
+@media (max-width: 640px) {
+  .winter-login::before, .winter-login::after { opacity: .48; }
+}
 .winter-login .login-card, .winter-topbar .topbar-in { position: relative; }
 .winter-snow {
   position: absolute;
